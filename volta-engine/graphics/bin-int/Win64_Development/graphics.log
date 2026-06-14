@@ -1,0 +1,32 @@
+﻿  gload.cpp
+  opengl.cpp
+  pixel_format.cpp
+  renderer2d.cpp
+  vertex_shader.cpp
+  window.cpp
+C:\dev\engine-dev\bassline-engine\core\includes\debugger.h(34,2): error C2664: 'int MultiByteToWideChar(UINT,DWORD,LPCCH,int,LPWSTR,int)': cannot convert argument 3 from 'const T *' to 'LPCCH'
+C:\dev\engine-dev\bassline-engine\core\includes\debugger.h(34,2): error C2664:         with
+C:\dev\engine-dev\bassline-engine\core\includes\debugger.h(34,2): error C2664:         [
+C:\dev\engine-dev\bassline-engine\core\includes\debugger.h(34,2): error C2664:             T=wchar_t
+C:\dev\engine-dev\bassline-engine\core\includes\debugger.h(34,2): error C2664:         ]
+  (compiling source file 'src/window.cpp')
+      C:\dev\engine-dev\bassline-engine\core\includes\debugger.h(34,34):
+      Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or parenthesized function-style cast
+      C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\um\stringapiset.h(123,1):
+      see declaration of 'MultiByteToWideChar'
+      C:\dev\engine-dev\bassline-engine\core\includes\debugger.h(34,2):
+      while trying to match the argument list '(int, int, const T *, const UINT, T [1024], UINT)'
+          with
+          [
+              T=wchar_t
+          ]
+      C:\dev\engine-dev\bassline-engine\core\includes\debugger.h(34,2):
+      the template instantiation context (the oldest one first) is
+          C:\dev\engine-dev\bassline-engine\graphics\src\window.cpp(58,2):
+          see reference to function template instantiation 'int PrintToDebug<wchar_t>(const T *)' being compiled
+          with
+          [
+              T=wchar_t
+          ]
+  
+  Generating Code...

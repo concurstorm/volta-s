@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="includes">
+      <UniqueIdentifier>{1CA10C65-086E-6770-3187-55181DB39CFE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="includes\opengl">
+      <UniqueIdentifier>{308BA22A-9C16-10EF-A527-93E311326CEF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{2DAB880B-99B4-887C-2230-9F7C8E38947C}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="includes\graphics.h">
+      <Filter>includes</Filter>
+    </ClInclude>
+    <ClInclude Include="includes\opengl\gl.h">
+      <Filter>includes\opengl</Filter>
+    </ClInclude>
+    <ClInclude Include="includes\opengl\gload.h">
+      <Filter>includes\opengl</Filter>
+    </ClInclude>
+    <ClInclude Include="includes\opengl\opengl.h">
+      <Filter>includes\opengl</Filter>
+    </ClInclude>
+    <ClInclude Include="includes\opengl\pixel_format.h">
+      <Filter>includes\opengl</Filter>
+    </ClInclude>
+    <ClInclude Include="includes\renderer2d.h">
+      <Filter>includes</Filter>
+    </ClInclude>
+    <ClInclude Include="includes\vertex_shader.h">
+      <Filter>includes</Filter>
+    </ClInclude>
+    <ClInclude Include="includes\window.h">
+      <Filter>includes</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\gload.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\opengl.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\pixel_format.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\renderer2d.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\vertex_shader.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\window.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

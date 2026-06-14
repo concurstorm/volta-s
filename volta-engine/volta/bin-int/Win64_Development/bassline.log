@@ -1,0 +1,5 @@
+﻿  application.cpp
+  pipes.cpp
+  Generating Code...
+     Creating library bin\Win64_Development\bassline.lib and object bin\Win64_Development\bassline.exp
+  bassline.vcxproj -> C:\dev\engine-dev\bassline-engine\bassline\bin\Win64_Development\bassline.dll

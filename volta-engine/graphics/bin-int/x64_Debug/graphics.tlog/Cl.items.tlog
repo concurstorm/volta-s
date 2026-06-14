@@ -1,0 +1,6 @@
+C:\dev\engine-dev\volta-engine\graphics\src\gload.cpp;C:\dev\engine-dev\volta-engine\graphics\bin-int\x64_Debug\gload.obj
+C:\dev\engine-dev\volta-engine\graphics\src\opengl.cpp;C:\dev\engine-dev\volta-engine\graphics\bin-int\x64_Debug\opengl.obj
+C:\dev\engine-dev\volta-engine\graphics\src\pixel_format.cpp;C:\dev\engine-dev\volta-engine\graphics\bin-int\x64_Debug\pixel_format.obj
+C:\dev\engine-dev\volta-engine\graphics\src\renderer2d.cpp;C:\dev\engine-dev\volta-engine\graphics\bin-int\x64_Debug\renderer2d.obj
+C:\dev\engine-dev\volta-engine\graphics\src\vertex_shader.cpp;C:\dev\engine-dev\volta-engine\graphics\bin-int\x64_Debug\vertex_shader.obj
+C:\dev\engine-dev\volta-engine\graphics\src\window.cpp;C:\dev\engine-dev\volta-engine\graphics\bin-int\x64_Debug\window.obj
