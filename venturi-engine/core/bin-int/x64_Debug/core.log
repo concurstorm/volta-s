@@ -1,0 +1,6 @@
+﻿  debugger.cpp
+  event.cpp
+  logger.cpp
+  Generating Code...
+     Creating library bin\x64_Debug\core.lib and object bin\x64_Debug\core.exp
+  core.vcxproj -> C:\dev\engine-dev\volta-s\venturi-engine\core\bin\x64_Debug\core.dll

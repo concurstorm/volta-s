@@ -1,0 +1,2 @@
+﻿C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(538,5): warning MSB8028: The intermediate directory (C:\dev\engine-dev\volta-s\volta-engine\volta\bin-int\Win64_Debug\) contains files shared from another project (bassline.vcxproj).  This can lead to incorrect clean and rebuild behavior.
+  core.vcxproj -> C:\dev\engine-dev\volta-s\volta-engine\core\bin\Win64_Debug\core.dll

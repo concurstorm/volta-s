@@ -1,0 +1,4 @@
+﻿  sandbox.cpp
+C:\dev\engine-dev\volta-s\venturi-engine\sandbox\src\sandbox.cpp(29,16): warning C4129: 'p': unrecognized character escape sequence
+LINK : warning LNK4098: defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library
+  sandbox.vcxproj -> C:\dev\engine-dev\volta-s\venturi-engine\sandbox\bin\x64_Debug\sandbox.exe

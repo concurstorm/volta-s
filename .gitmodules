@@ -1,0 +1,3 @@
+[submodule "volta-engine/vendors/spdlog"]
+	path = volta-engine/vendors/spdlog
+	url = https://github.com/gabime/spdlog.git
