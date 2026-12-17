@@ -27,6 +27,7 @@
     <ClInclude Include="includes\logger.h">
       <Filter>includes</Filter>
     </ClInclude>
+    <ClInclude Include="includes\key_events.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\debugger.cpp">

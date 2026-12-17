@@ -104,7 +104,7 @@ LRESULT CALLBACK fakeWindowProcedure(HWND fakeHandleToWindow, UINT message, WPAR
 
 		wglMakeCurrent(fakeDContext, fakeGLRenderingContext);
 
-		LoadOpenGLExtensions();
+		
 
 		PrintToDebug(L"WGL Extensions Loaded Successfully! \n");
 		PrintToDebug(L" \n");

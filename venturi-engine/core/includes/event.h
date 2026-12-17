@@ -1,4 +1,5 @@
 #pragma once
+#include "key_events.h"
 
 namespace Prototype {
 

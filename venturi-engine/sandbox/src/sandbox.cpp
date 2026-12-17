@@ -16,6 +16,10 @@
 #include "core.h"
 #include <spdlog/spdlog.h>
 #include <string>
+#include "event.h"
+#include "glm.hpp"
+#include "vec2.hpp"
+#include "vec3.hpp"
 
 
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine, int nCmdShow)
@@ -44,31 +48,28 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
         return -1;
     }
 
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+
     window = glfwCreateWindow(640, 480, "Venturi Engine", NULL, NULL);
     
     if (!window) {
         glfwTerminate();
     }
+    glfwSetKeyCallback(window, KeyCallBack);
+    
+    
 
    glfwMakeContextCurrent(window);
-    const GLubyte* glVersion = glGetString(GL_VERSION);
-    const GLubyte* glVendor = glGetString(GL_VENDOR);
+   LoadOpenGLExtensions();
+   const GLubyte* glVersion = glGetString(GL_VERSION);
+   const GLubyte* glVendor = glGetString(GL_VENDOR);
    VE_CORE_INFO("OpenGL Info: {0}", glVersion ? reinterpret_cast<const char*>(glVersion) : "NOT ACTIVE");
 
 
-    while (!glfwWindowShouldClose(window))
-    {
-        //Render here
-        glClearColor(0.1f, 0.4f, 0.6f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT);
-        glfwSwapBuffers(window);
-        glfwPollEvents();
-
-    }
-
-    glfwTerminate();
     
-    RegisterWindow(hInstance, 0);
+   // RegisterWindow(hInstance, 0);
 
     GLint fourComponentAttributes = 4;
 
@@ -78,42 +79,46 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLine
 
     GLuint frameBufferObject[1];
 
-   FLOAT vertexAttributeArray[] = { 
-    //Position Attributes
-    -0.5f, -0.5f, // Bottom-left vertex
-    0.5f, -0.5f, // Bottom-right vertex
-    0.0f,  0.5f, // Top vertex
-   
-  };
 
    PrintToDebug("hello");
-  //interleaved attribute stream
+  
   struct Vertex {
-    GLfloat position[3];
-
-    GLfloat normal[3];
-
-    GLubyte color[4];
+      glm::vec2 v_Position;
+      glm::vec3 v_Color;
+    
   };
    
+   Vertex vertexAttributeArray[3] = { 
+       { {-0.6f, -0.4f},    { 1.f, 0.f, 0.f } },
+       { {0.6f, -0.4f },    { 0.f, 1.f, 0.f } },
+       { { 0.f, 0.6f  },    { 0.f, 0.f, 1.f } }
+  };
 //DEFINE SHADER USER INPUT DATA 
 
-  std::string vertexSource = R"(
-    #VERSION 330 CORE
+   static const char* vertexShaderSource = R"(
+#version 330 core
+layout(location = 0) in vec2 a_Position;
+layout(location = 1) in vec3 a_Color;
 
-layout(location = 0) in vec3 a_Position
-out vec3 v_Position;
+out vec3 v_Color;
 
 void main()
 {
-    v_Position = a_Position;
-
-    gl_Position = vec4(a_Position, 1.0);
+    v_Color = a_Color;
+    gl_Position = vec4(a_Position, 0.0, 1.0);
 }
-
 )";
 
+   static const char* fragmentShaderSource = R"(
+#version 330 core
+in vec3 v_Color;
+out vec4 fragment;
 
+void main()
+{
+    fragment = vec4(v_Color, 1.0);
+}
+)";
 
 
    glGenVertexArrays(1, vertexArrayObject);
@@ -126,55 +131,89 @@ void main()
   //    
     glBindVertexArray(vertexArray1);
 
-    glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
+    //glBindFramebuffer(GL_FRAMEBUFFER, frameBuffer);
       
     PrintToDebug(L"2");
+
+    //vertex buffer data
     glGenBuffers(1, vertexBufferObjects); 
-    
     GLuint vertexBuffer1 = vertexBufferObjects[0];
-      
     glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer1); //Buffer objects get stored in the VAO as well as the format 
-      
     glBufferStorage(GL_ARRAY_BUFFER, sizeof(vertexAttributeArray), vertexAttributeArray, GL_DYNAMIC_STORAGE_BIT);
      
-    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(vertexAttributeArray), 0); //attrib index 1 is position
-    glEnableVertexAttribArray(0); //In order to access the attributes you must call this
 
-    glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, sizeof(vertexAttributeArray), 0); //attrib index 1
-    glEnableVertexAttribArray(1);
-
-    GLuint vertexProgram = glCreateProgram();
-    GLuint fragmentProgram = glCreateProgram();
-    GLuint frameBufferProgram = glCreateProgram();
+    GLuint glProgram = glCreateProgram();
+    
     
         //create vertex shader
-    GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER_BIT);
-    GLuint frameBufferShader = glCreateShader(GL_FRAMEBUFFER);
-    GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER_BIT);
-
-    glAttachShader(vertexProgram, vertexShader);
-    glAttachShader(frameBufferProgram, frameBufferShader);
-    glAttachShader(fragmentProgram, fragmentShader);
-
-    //glShaderSource(vertexShader, sizeof(vertexShaderSource2D), vertexShaderSource2D,NULL);
-    
-
+    GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
+    //input vertex shader src
+    glShaderSource(vertexShader, 1, &vertexShaderSource,NULL);
     glCompileShader(vertexShader);
-    glCompileShader(frameBufferShader);
-    glCompileShader(fragmentShader);
+    VE_CORE_INFO("Shader Source ");
 
-    glLinkProgram(vertexProgram);
-    glLinkProgram(fragmentProgram);
-    glLinkProgram(frameBufferProgram);
 
-    glUseProgram(vertexProgram);
-    glUseProgram(frameBufferProgram);
-    glUseProgram(fragmentProgram);
+    GLint success;
+    char infoLog[512];
+
+   
+   
+
+   // GLuint frameBufferShader = glCreateShader(GL_FRAMEBUFFER);
+    GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+   // //input fragment shader src
+    glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
+   glCompileShader(fragmentShader);
+
+
+
+
+
     
-    PrintToDebug(L"WOW");
+
+    //glCompileShader(frameBufferShader);
+
+    glAttachShader(glProgram, vertexShader);
+    //glAttachShader(glProgram, frameBufferShader);
+    glAttachShader(glProgram, fragmentShader);
+    glLinkProgram(glProgram);
+
+
     
-    //PrintToDebug(glGetShaderiv(vertexShader, GL_COMPILE_STATUS, NULL));
-    glDrawArrays(GL_TRIANGLES, 0, 2);
+    
+    // Position (location = 0, 2 floats)
+    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, v_Position));
+    glEnableVertexAttribArray(0);
+
+    // Color (location = 1, 3 floats)
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, v_Color));
+    glEnableVertexAttribArray(1);
+
+    
+    while (!glfwWindowShouldClose(window))
+    {
+        //Render here
+        glViewport(0, 0, 640, 480);
+        
+       glClear(GL_COLOR_BUFFER_BIT);
+
+
+    glUseProgram(glProgram);
+    glBindVertexArray(vertexArray1);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+
+
+        glfwSwapBuffers(window);
+        glfwPollEvents();
+
+    }
+
+    glfwDestroyWindow(window);
+
+    glfwTerminate();
+
+    
+    
     
     MSG msg = { };
 

@@ -36,6 +36,9 @@
     <ClInclude Include="includes\window.h">
       <Filter>includes</Filter>
     </ClInclude>
+    <ClInclude Include="gl_vertex.h">
+      <Filter>includes\opengl</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\gload.cpp">

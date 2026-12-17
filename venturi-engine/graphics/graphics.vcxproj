@@ -144,6 +144,7 @@
     </ProjectReference>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="gl_vertex.h" />
     <ClInclude Include="includes\graphics.h" />
     <ClInclude Include="includes\opengl\gl.h" />
     <ClInclude Include="includes\opengl\gload.h" />

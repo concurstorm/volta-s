@@ -146,6 +146,7 @@
     <ClInclude Include="includes\debugger.h" />
     <ClInclude Include="includes\event.h" />
     <ClInclude Include="includes\input.h" />
+    <ClInclude Include="includes\key_events.h" />
     <ClInclude Include="includes\logger.h" />
   </ItemGroup>
   <ItemGroup>
